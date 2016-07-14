@@ -3,3 +3,6 @@
 Sparkfun CAN Shield
 
 Seedstudio CAN Shield V1.2
+
+[[File:seedstudio_canshield.jpg]]
+
