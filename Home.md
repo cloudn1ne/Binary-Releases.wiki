@@ -14,6 +14,6 @@ As we tried to keep it low cost, and Arduino UNO R3 and either a Sparkfun or See
 
 Besides the default OBD Modes the T4e supports some custom OBD modes - the most interesting are 0x11 and 0x22
 
-* [OBD Mode 11](OBD Mode 11)
-* [OBD Mode 22](OBD Mode 22)
-* [OBD Mode 2F](OBD Mode 2F)
+* [OBD Mode 11](OBD Mode 11) - Reset Learn Data
+* [OBD Mode 22](OBD Mode 22) - Enhanced Data
+* [OBD Mode 2F](OBD Mode 2F) - Self Tests (be careful)
