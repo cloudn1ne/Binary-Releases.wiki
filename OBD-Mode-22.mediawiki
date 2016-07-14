@@ -1,13 +1,8 @@
 '''Mode 22 - Enhanced Data'''
 
-PID is 16bit, and the first one starts with a offset of 0x200, as of firmware A131E002 the maximum supported PID is 0x339 (0x200 offset).
+PID is 16bit, and the first one starts with a offset of 0x200, as of firmware A131E002 the maximum supported PID is 0x339 (0x200 offset). This table has been generated for a MY09 Elise S - older T4e's have slight variations - in part this table also works for T6E's (Performance Data Dump)
 
 There are gaps in that PID range that are not implemented.
-
-
-See [http://my.warp.at/t4e_dumper/ T4e Dumper] for a windows tool that can dump some of the data via ELM327 compatible adapters
-
-This mode is also supported by Subaru's - [https://subdiesel.wordpress.com/generic/protocols/extended-obd-ii/ SubaruCrew]
 
 {| class="wikitable"
 !colspan="4"|Request
