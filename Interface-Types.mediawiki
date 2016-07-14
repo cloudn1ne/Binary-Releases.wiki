@@ -1,11 +1,7 @@
 Interface Types
 
-
 [[https://github.com/t4eeditor/Binary-Releases/blob/master/wiki/arduino_uno_smd.jpg|300px]]
 [[https://github.com/t4eeditor/Binary-Releases/blob/master/wiki/arduino_uno_dil.jpg|300px]]
-
 [[https://github.com/t4eeditor/Binary-Releases/blob/master/wiki/sparkfun_canshield.jpg|300px]]
-
 [[https://github.com/t4eeditor/Binary-Releases/blob/master/wiki/seedstudio_canshield.jpg|300px]]
-
 [[https://github.com/t4eeditor/Binary-Releases/blob/master/wiki/obd_cable.jpg|300px]]
