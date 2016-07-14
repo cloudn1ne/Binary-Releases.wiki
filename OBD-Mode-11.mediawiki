@@ -1,0 +1,45 @@
+'''Mode 11 - Reset Learn Tables'''
+
+PID value doesn't matter.
+
+ECU Dump ([[Mode 22]]) data is not reset by this operation. 
+
+From the memory ranges that are overwritten with default values, it seems related to Fuel, Ignition, TPS calibration.
+
+Could be it does something with DTC storage areas as well.
+
+
+{| class="wikitable"
+!colspan="4"|Request
+!colspan="9"|Reply
+|-
+!|Mode
+!|PID
+!|
+!|Description
+!|0
+!|1
+!|2
+!|3
+!|4
+!|5
+!|6
+!|7
+!|Parser
+|-
+|0x11
+|0x0-0xFF
+|
+|Reset Learn Tables
+|0x51
+|
+|
+|
+|
+|
+|
+|
+|only OBD ack (0x11-0x40) is sent back
+|}
+
+''For pre 08 T4e's just send a Mode 0x11 request (without a PID)''
