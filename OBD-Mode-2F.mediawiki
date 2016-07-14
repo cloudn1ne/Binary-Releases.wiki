@@ -1,0 +1,654 @@
+'''Mode 2F - Test functions'''
+
+PID range: 0x100-0x164 (not all implemented)
+
+All functions tested on a 1ZZ. Be sure to cycle ignition when starting the car afterwards.
+
+And maybe its not a good idea to fill the cylinders with fuel by triggering the Injectors too much ;-)
+
+{| class="wikitable"
+!colspan="5"|Request
+!colspan="9"|Reply
+|-
+!|Mode
+!|PID
+!|Data
+!|Description
+!|TPU Test State
+!|0
+!|1
+!|2
+!|3
+!|4
+!|5
+!|6
+!|7
+!|Parser
+
+|-
+|0x2F
+|0x100
+|
+|Unknown read memory function
+|
+|0x7
+|0x6F
+|0x1
+|0x0
+|0xf0
+|0x0
+|0x0
+|0x1
+|Databytes 4-7 return values of memory 0x3F8A28, 0x3F9320, 0x3F9321, 0x3F9A29
+
+(unused in code, no x-references ???)
+
+|-
+|0x2F
+|0x101
+|VAL
+|Injector #2
+|0x2
+|0x4
+|0x6F
+|0x1
+|0x1
+|VAL
+|
+|
+|
+|
+VAL =  no effect ?
+
+Crankshaft needs to stand still
+
+Sets TPUB_Ch01_Par01 (OFFSET) to 2500 - and then back to 100.
+Also does something on the SPI bus - checks Injector circuits ???
+
+Triggers Injector 40x
+
+|-
+|0x2F
+|0x102
+|VAL
+|Injector #3
+|0x3
+|0x4
+|0x6F
+|0x1
+|0x2
+|VAL
+|
+|
+|
+|
+VAL =  no effect ?
+
+Crankshaft needs to stand still
+
+Sets TPUB_Ch01_Par01 (OFFSET) to 2500 - and then back to 100.
+Also does something on the SPI bus - checks Injector circuits ???
+
+Triggers Injector 40x
+|-
+|0x2F
+|0x103
+|VAL
+|Injector #4
+|0x4
+|0x4
+|0x6F
+|0x1
+|0x3
+|VAL
+|
+|
+|
+|
+VAL =  no effect ?
+
+Crankshaft needs to stand still
+
+Sets TPUB_Ch01_Par01 (OFFSET) to 2500 - and then back to 100.
+Also does something on the SPI bus - checks Injector circuits ???
+
+Triggers Injector 40x
+|-
+|0x2F
+|0x104
+|VAL
+|Injector #1
+|0x1
+|0x4
+|0x6F
+|0x1
+|0x4
+|VAL
+|
+|
+|
+|
+VAL =  no effect ?
+
+Crankshaft needs to stand still
+
+Sets TPUB_Ch01_Par01 (OFFSET) to 2500 - and then back to 100.
+Also does something on the SPI bus - checks Injector circuits ???
+
+Triggers Injector 40x
+|-
+|0x2F
+|0x120
+|
+|Unknown read memory function
+|
+|0x7
+|0x6F
+|0x1
+|0x20
+|0xCE (A1)
+|0x0 (A2)
+|0x0 (A3)
+|0x1 (A4)
+|A1-A4 = values of memory bytes 0x3F8A2A, 0x3F9322, 3F9323, 0x3F9A2B
+
+|-
+|0x2F
+|0x121
+|VAL
+|VVT PWM duty cycle
+|0x9
+|0x4
+|0x6F
+|0x1
+|0x21
+|VAL
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+Crankshaft needs to stand still
+
+Changes PWM duty cycle for VVT to TPU_B_Ch07_Par02 = (3334*VAL)/256 for a duration of 20secs
+
+|-
+|0x2F
+|0x122
+|VAL
+|VVL PWM duty cycle
+|0xA
+|0x4
+|0x6F
+|0x1
+|0x22
+|VAL
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+Crankshaft needs to stand still
+
+Changes PWM duty cycle for VVL to TPU_B_Ch09_Par02 = (3334*VAL)/256 for a duration of 20secs
+
+|-
+|0x2F
+|0x125
+|VAL
+|Set Instrument Cluster RPM to 3500
+|0xC
+|0x4
+|0x6F
+|0x1
+|0x25
+|VAL (unused)
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+Crankshaft needs to stand still
+
+Sends 0x400 messages with 3000rpm for a duration of 20secs
+|-
+|0x2F
+|0x126
+|VAL
+|Set Instrument Cluster SPEED to 100
+|0xB
+|0x4
+|0x6F
+|0x1
+|0x26
+|VAL (unused)
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+Crankshaft needs to stand still
+
+Sends 0x400 messages with 100 kph for a duration of 20secs
+
+|-
+|0x2F
+|0x127
+|VAL
+|Trigger EVAP Purge
+|0xD
+|0x4
+|0x6F
+|0x1
+|0x27
+|VAL
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+OBD Mode 1 Pid 0x2E Commanded Evap Purge Byte gets set to VAL for a duration of 20secs
+Evap Purge solenoid is triggered
+
+|-
+|0x2F
+|0x12A
+|VAL
+|Change unkn VVT/VVL value
+|0xE
+|0x4
+|0x6F
+|0x1
+|0x2A
+|VAL
+|
+|
+|
+|
+VAL =  0x4-0xFF (if 0x0-0x3 is sent 0x4 is set)
+
+changes VVT_VVL_M2F_P12A_val to VAL - seems unreferenced in 1ZZ firmware - for a duration of 20secs
+
+|-
+|0x2F
+|0x140
+|
+|Unknown read memory function
+|
+|0x7
+|0x6F
+|0x1
+|0x40
+|0xF7 (A1)
+|0xE0 (A2)
+|0x0 (A3)
+|0x1 (A4)
+|A1-A4 = values of memory bytes 0x3F8A2C, 0x3F8A2D, 3F9324, 0x3F8A2E
+
+|-
+|0x2F
+|0x141
+|VAL
+|Fuel Pump
+|0xF
+|0x4
+|0x6F
+|0x1
+|0x41
+|VAL
+|
+|
+|
+|
+VAL = compared to Mode 8 VAL (1/0 = on/off)
+if equal unk_3FE182=1, else unk_3FE182=0
+
+Crankshaft needs to stand still
+
+Is active for 1,5 secs then gets reset to 0x0 (TPUState_0xF)
+
+|-
+|0x2F
+|0x142
+|VAL
+|Airbox Flap
+|0x16
+|0x4
+|0x6F
+|0x1
+|0x42
+|VAL
+|
+|
+|
+|
+VAL = 0 (clear bit), >0 (set bit)
+
+Sets/Clears a bit in an SPI buffer that controls Airbox Flap solenoid
+
+Is active for 2 secs
+
+|-
+|0x2F
+|0x143
+|VAL
+|Enable Pre/Post O2 Heaters
+|0x15
+|0x4
+|0x6F
+|0x1
+|0x43
+|VAL
+|
+|
+|
+|
+VAL = 0 (off), >0 (on)
+
+Crankshaft needs to stand still
+
+Is active for 20 secs
+
+|-
+|0x2F
+|0x144
+|VAL
+|Recirculation Pump on
+|0x14
+|0x4
+|0x6F
+|0x1
+|0x44
+|VAL
+|
+|
+|
+|
+VAL = 0 (off), >0 (on)
+
+Crankshaft needs to stand still
+
+Is active for 325 secs
+
+|-
+|0x2F
+|0x146
+|VAL
+|Fan (lowspeed)
+|0x10
+|0x4
+|0x6F
+|0x1
+|0x46
+|VAL
+|
+|
+|
+|
+VAL = compared to Mode 8 VAL (1/0 = on/off)
+if equal unk_3FE182=0x10, else unk_3FE182=0
+
+Crankshaft needs to stand still
+
+Is active for 20 secs then gets reset to 0x0 (TPUState_0x10)
+
+|-
+|0x2F
+|0x147
+|VAL
+|Set Instrument Cluster MIL LED
+|0x11
+|0x4
+|0x6F
+|0x1
+|0x47
+|VAL
+|
+|
+|
+|
+VAL > 0 (Condition to set MIL LED)
+
+Crankshaft needs to stand still
+
+Is active for 20 secs
+
+|-
+|0x2F
+|0x148
+|VAL
+|Set Instrument Cluster OIL LED
+|0x17
+|0x4
+|0x6F
+|0x1
+|0x48
+|VAL
+|
+|
+|
+|
+VAL > 0 (Condition to set OIL LED)
+
+Crankshaft needs to stand still
+
+Is active for 20 secs
+
+|-
+|0x2F
+|0x149
+|VAL
+|Unknown PWM
+|0x18
+|0x4
+|0x6F
+|0x1
+|0x49
+|VAL
+|
+|
+|
+|
+VAL = 0 (Clear bit in MPWMSM0), >0 (Set bit in MPWMSM0)
+
+Crankshaft needs to stand still
+
+Is active for 20 secs
+
+|-
+|0x2F
+|0x14A
+|VAL
+|Fan (medium)
+|0x12
+|0x4
+|0x6F
+|0x1
+|0x4A
+|VAL
+|
+|
+|
+|
+VAL = compared to Mode 8 VAL (1/0=on/off)
+if equal unk_3FE182=0x8, else unk_3FE182=0
+
+Crankshaft needs to stand still
+
+Is active for 20 secs then gets reset to 0x0 (TPUState_0x12)
+
+|-
+|0x2F
+|0x14B
+|VAL
+|Fan (high)
+|0x13
+|0x4
+|0x6F
+|0x1
+|0x4B
+|VAL
+|
+|
+|
+|
+VAL = compared to Mode 8 VAL
+if equal unk_3FE182=0x4, else unk_3FE182=0
+
+Crankshaft needs to stand still
+
+Is active for 20 secs then gets reset to 0x0 (TPUState_0x13)
+
+|-
+|0x2F
+|0x160
+|
+|Unknown read memory function
+|
+|0x7
+|0x6F
+|0x1
+|0x60
+|0x0 (A1)
+|0x0 (A2)
+|0x0 (A3)
+|0x0 (A4)
+|A1-A4 = values of memory bytes 0x3F9325, 0x3F9326, 3F9327, 0x3F9328
+
+|-
+|0x2F
+|0x161
+|VAL
+|Ignition Coil #1/#4
+|0x5
+|0x4
+|0x6F
+|0x1
+|0x61
+|VAL
+|
+|
+|
+|
+VAL = not used
+
+Crankshaft needs to stand still
+
+Triggers TPU_A_Ch01 / Ch04
+Sets Param01 of both channels to TimingAdv_Volts_vs_RPM_LU * 10/16
+
+Is active for 10 secs
+
+Pulses Ignition Coils
+|-
+|0x2F
+|0x162
+|VAL
+|Ignition Coil #2/#3
+|0x6
+|0x4
+|0x6F
+|0x1
+|0x62
+|VAL
+|
+|
+|
+|
+VAL = not used
+
+Crankshaft needs to stand still
+
+Triggers TPU_A_Ch02 / Ch03
+Sets Param01 of both channels to TimingAdv_Volts_vs_RPM_LU * 10/16
+
+Is active for 10 secs
+
+Pulses Ignition Coils
+|-
+|0x2F
+|0x163
+|VAL
+|Ignition Coil #?
+|0x7
+|0x4
+|0x6F
+|0x1
+|0x63
+|VAL
+|
+|
+|
+|
+VAL = not used
+
+Crankshaft needs to stand still
+
+Is active for 10 secs
+
+Pulses Ignition Coils
+|-
+|0x2F
+|0x164
+|VAL
+|Ignition Coil #?
+|0x8
+|0x4
+|0x6F
+|0x1
+|0x64
+|VAL
+|
+|
+|
+|
+VAL = not used
+
+Crankshaft needs to stand still
+
+Is active for 10 secs
+
+Pulses Ignition Coils
+|}
+
+
+'''Error message'''
+
+* when engine running, or crankshaft stand still is less than 3 secs
+
+{| class="wikitable"
+!colspan="3"|Request
+!colspan="9"|Reply
+|-
+!|Mode
+!|PID
+!|Description
+!|0
+!|1
+!|2
+!|3
+!|4
+!|5
+!|6
+!|7
+!|Parser
+
+|-
+|0x2F
+|PID
+|Negativ OBD Reply - Error
+|0x3
+|0x7F
+|0x2F
+|0x22
+|0x0
+|0x0
+|0x0
+|0x0
+|Generic error reply
+|}
