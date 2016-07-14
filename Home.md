@@ -16,3 +16,4 @@ Besides the default OBD Modes the T4e supports some custom OBD modes - the most 
 
 * [OBD Mode 11](OBD Mode 11)
 * [OBD Mode 22](OBD Mode 22)
+* [OBD Mode 2F](OBD Mode 2F)
