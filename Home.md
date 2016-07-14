@@ -1,7 +1,12 @@
 ### Welcome to the t4e wiki!
 
-* Supported ECU types
+**Supported ECU types**
 
 This project aims to support the T4e type of ECU's - that is any Elise/Exige between MY06-MY10.
 Earlier models use the T4 ECU which is not supported, and later models use the T6E which is also not supported. However
 there is some chance that some of the OBD functions are similar for the T6E.
+
+**Interface types**
+
+As we tried to keep it low cost, and Arduino UNO R3 and either a Sparkfun or Seedstudio CAN Shield + the 9 Pin SUB-D to OBD Cable is all you need. Total cost is about 40-45EUR via Amazon.
+
